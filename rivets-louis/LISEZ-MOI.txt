@@ -1,0 +1,38 @@
+PRÉSENTER LES RIVETS DANS LE BON SENS
+Cinq solutions sans vibration — dossier d'innovation, décembre 2026
+===================================================================
+
+COMMENT OUVRIR
+--------------
+Double-cliquez sur « index.html ». La page s'ouvre dans le navigateur
+(Chrome, Edge, Firefox, Safari ou Brave).
+Aucune connexion internet n'est nécessaire : tout est dans ce dossier.
+Gardez les fichiers ensemble : ne déplacez pas index.html seul.
+
+Le bouton « Télécharger le rapport PDF », en haut de la page, ouvre le
+rapport complet (25 pages A4) à imprimer ou à transmettre.
+
+Dans les pages 3D : glisser pour tourner, molette pour zoomer,
+barre d'espace pour lecture/pause, touches 1 à 9 pour les points de vue,
+C pour la coupe ou la transparence, F pour le plein écran.
+
+CONTENU DU DOSSIER
+------------------
+index.html                       Page centrale : résumé, cinq solutions,
+                                 comparatif, essais, liens vers tout le reste
+Rapport - Rivets orientes.pdf    Rapport complet (25 pages A4)
+crepiere.html / crepiere.mp4     La Crêpière à rivets (proposition principale)
+ecluse.html   / ecluse.mp4       L'Écluse à la demande (version automatique)
+sablier.html  / sablier.mp4      Le Sablier bercé (variante en deux temps)
+luge.html     / luge.mp4         La Luge à talon (piste sans énergie à valider)
+boussole.html / boussole.mp4     La Boussole d'alu (démonstrateur de principe)
+demo.html     / demo.mp4         Test zéro : piquer des rivets présentés tige en l'air
+captures/                        Images extraites des pages 3D (page centrale)
+vignettes/                       Vignettes des cinq solutions
+LISEZ-MOI.txt                    Ce fichier
+
+AVERTISSEMENT
+-------------
+Rien n'a encore été fabriqué ni testé. Tous les chiffres sont des
+estimations d'ingénieur, données avec leur fourchette. Les essais courts
+décrits dans le dossier servent à confirmer ou à abandonner chaque concept.

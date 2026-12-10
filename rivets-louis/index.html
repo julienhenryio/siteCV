@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Une riveteuse qui se sert seule : cinq façons de présenter les rivets tige en l'air</title>
+<style>
+:root{
+  --ink:#1f2731; --muted:#5b6571; --acc:#e0662a; --acc-d:#a8431a; --acc-l:#fbe7dc;
+  --bg:#eceef0; --card:#fff; --line:rgba(31,39,49,.13); --ok:#2f7d4f; --ok-l:#e3f1e8; --ko:#a8321f; --ko-l:#f8e1dc;
+  --radius:12px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:17px; line-height:1.55; -webkit-text-size-adjust:100%}
+a{color:var(--acc-d)}
+img,video{max-width:100%; display:block}
+h1,h2,h3,h4{line-height:1.22; margin:0 0 .5em}
+h1{font-size:2.3rem; letter-spacing:-.01em}
+h2{font-size:1.65rem; margin-top:0}
+h3{font-size:1.25rem}
+h4{font-size:1.02rem; margin:1.3em 0 .35em; color:var(--acc-d); text-transform:uppercase; letter-spacing:.04em}
+p{margin:0 0 .8em}
+ul,ol{margin:0 0 .9em; padding-left:1.3em}
+li{margin:.2em 0}
+.wrap{max-width:1180px; margin:0 auto; padding:0 22px}
+
+/* En-tête */
+header.top{background:#fff; border-bottom:1px solid var(--line); padding:34px 0 26px}
+.kicker{font-size:.85rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--acc-d); margin-bottom:.4em}
+.lead{font-size:1.15rem; color:var(--muted); max-width:52em}
+.warn{display:flex; gap:.6em; align-items:flex-start; background:var(--acc-l); border-left:4px solid var(--acc); padding:.7em 1em; border-radius:8px; margin-top:1.1em; max-width:60em}
+.warn b{color:var(--acc-d)}
+
+/* Navigation */
+nav.toc{position:sticky; top:0; z-index:20; background:rgba(255,255,255,.94); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex; gap:4px; overflow-x:auto; white-space:nowrap; scrollbar-width:none; padding-top:8px; padding-bottom:8px}
+nav.toc .wrap::-webkit-scrollbar{display:none}
+nav.toc a{flex:none; text-decoration:none; color:var(--ink); font-size:.9rem; padding:6px 11px; border-radius:999px}
+nav.toc a:hover{background:var(--acc-l); color:var(--acc-d)}
+nav.toc a.det{color:var(--muted)}
+nav.toc .sep{flex:none; width:1px; background:var(--line); margin:4px 6px}
+
+section.blk{padding:42px 0 10px}
+.num{display:inline-block; min-width:1.9em; height:1.9em; line-height:1.9em; text-align:center; border-radius:50%; background:var(--acc); color:#fff; font-weight:700; font-size:.95rem; margin-right:.45em; vertical-align:.12em}
+.panel{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:22px 24px}
+.two{display:grid; grid-template-columns:1fr 1fr; gap:20px}
+.goal{font-size:1.2rem; font-weight:600; border-left:4px solid var(--acc); padding:.2em 0 .2em .8em; margin:1em 0 .4em}
+.small{font-size:.9rem; color:var(--muted)}
+.tag{display:inline-block; font-size:.78rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:3px 9px; border-radius:999px; background:var(--acc-l); color:var(--acc-d)}
+.tag.grey{background:#e4e7eb; color:#3d4753}
+
+/* Cartes */
+.cards{display:grid; gap:22px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; display:grid; grid-template-columns:minmax(0,42%) minmax(0,58%)}
+.card .pic{background:#f6f7f8; position:relative; border-right:1px solid var(--line)}
+.card .pic img{width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; border-bottom:1px solid var(--line)}
+.facts{list-style:none; margin:0; padding:14px 18px 16px; display:grid; gap:10px}
+.facts li{margin:0; display:grid; grid-template-columns:7.2em 1fr; gap:8px; font-size:.95rem; align-items:baseline}
+.facts span{font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--muted)}
+.facts b{font-size:1.02rem}
+.card .pic .rk{position:absolute; left:12px; top:12px; background:var(--acc); color:#fff; font-weight:800; border-radius:8px; padding:4px 10px; font-size:.95rem}
+.card .body{padding:20px 24px 22px}
+.card h3{font-size:1.45rem; margin:.35em 0 .45em}
+.card dl{margin:0; display:grid; grid-template-columns:9.2em 1fr; gap:.45em .9em}
+.card dt{font-weight:700; font-size:.88rem; color:var(--muted); padding-top:.12em}
+.card dd{margin:0}
+.btns{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+.btn{display:inline-block; text-decoration:none; font-weight:600; font-size:.93rem; padding:9px 15px; border-radius:8px; border:1.5px solid var(--acc); color:var(--acc-d); background:#fff}
+.btn.primary{background:var(--acc); color:#fff}
+.btn:hover{filter:brightness(.95)}
+.go{color:var(--ok); font-weight:700}
+.stop{color:var(--ko); font-weight:700}
+
+/* Tableaux */
+.tbl{overflow-x:auto; -webkit-overflow-scrolling:touch; background:var(--card); border:1px solid var(--line); border-radius:var(--radius)}
+table{border-collapse:collapse; width:100%; font-size:.93rem}
+th,td{padding:10px 12px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line)}
+th{background:#f6f7f8; font-size:.82rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted)}
+tr:last-child td{border-bottom:none}
+td.c{white-space:nowrap}
+table.cmp td:first-child{font-weight:700; white-space:nowrap}
+
+/* Étapes */
+ol.steps{list-style:none; padding:0; counter-reset:s; display:grid; gap:14px}
+ol.steps>li{counter-increment:s; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px 20px 14px 66px; position:relative; margin:0}
+ol.steps>li::before{content:counter(s); position:absolute; left:18px; top:16px; width:34px; height:34px; border-radius:50%; background:var(--acc); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center}
+ol.steps h3{margin:.05em 0 .35em; font-size:1.12rem}
+.meta{display:flex; flex-wrap:wrap; gap:6px 16px; font-size:.9rem; color:var(--muted); margin-bottom:.4em}
+.meta b{color:var(--ink)}
+.say{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:18px}
+.say .panel h3{font-size:1.05rem}
+.say .yes{border-top:4px solid var(--ok)}
+.say .no{border-top:4px solid var(--ko)}
+
+/* Détails */
+.detail{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:26px 28px; margin:0 0 30px}
+.detail>header{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:12px; border-bottom:2px solid var(--acc); padding-bottom:12px; margin-bottom:18px}
+.detail>header h2{margin:.2em 0 0}
+.vid{background:#11161c; border-radius:10px; overflow:hidden; margin:4px 0 6px}
+.vid video{width:100%; aspect-ratio:16/9; background:#11161c}
+.figs{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:10px 0 6px}
+.figs figure{margin:0; background:#f6f7f8; border:1px solid var(--line); border-radius:10px; overflow:hidden}
+.figs figure.wide{grid-column:1 / -1}
+.figs img{width:100%; aspect-ratio:16/9; object-fit:cover}
+.figs figcaption{padding:10px 13px 12px; font-size:.92rem}
+.figs figcaption b{color:var(--acc-d)}
+.cols{display:grid; grid-template-columns:1fr 1fr; gap:6px 32px}
+.box{border-radius:10px; padding:14px 18px; margin:10px 0}
+.box.ok{background:var(--ok-l)}
+.box.ko{background:var(--ko-l)}
+.box.acc{background:var(--acc-l)}
+.box h4{margin-top:0}
+.box.ok h4{color:var(--ok)} .box.ko h4{color:var(--ko)}
+.backtop{font-size:.88rem; text-align:right; margin-top:10px}
+footer{padding:30px 0 50px; color:var(--muted); font-size:.9rem}
+.print-only{display:none}
+.btns.dl{align-items:center; gap:12px; margin-top:18px}
+.btns.dl .btn{font-size:1.02rem; padding:12px 20px; box-shadow:0 2px 8px rgba(224,102,42,.3)}
+.scrollhint{display:none; font-size:.82rem; color:var(--muted); margin:.2em 0 .5em}
+
+@media (max-width:900px){
+  body{font-size:16px}
+  h1{font-size:1.75rem}
+  h2{font-size:1.4rem}
+  .card{grid-template-columns:1fr}
+  .card .pic{border-right:none}
+  .two,.cols,.say{grid-template-columns:1fr}
+  .figs{grid-template-columns:1fr}
+  .detail{padding:18px 16px}
+  .panel{padding:18px 16px}
+}
+@media (max-width:520px){
+  .wrap{padding:0 14px}
+  .card .body{padding:16px 16px 18px}
+  .card dl{grid-template-columns:1fr; gap:.1em}
+  .card dt{padding-top:.5em}
+  ol.steps>li{padding:56px 16px 12px 16px}
+  ol.steps>li::before{left:16px; top:14px}
+  th,td{padding:8px 9px}
+  .tbl table{min-width:640px}
+  .tbl table.novw{min-width:0}
+  .scrollhint{display:block}
+  .btn{flex:1 1 auto; text-align:center}
+}
+@media print{
+  body{background:#fff; font-size:11pt}
+  nav.toc,.btns,.backtop,.vid{display:none !important}
+  .print-only{display:block}
+  .card,.figs figure,ol.steps>li,.detail .box,tr{break-inside:avoid}
+  .detail{break-before:page; border:none; padding:0}
+  section.blk{padding-top:18px}
+  a{color:var(--ink); text-decoration:none}
+  .tbl{overflow:visible}
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="haut">
+  <div class="wrap">
+    <div class="kicker">Dossier d'innovation · Prix d'innovation interne</div>
+    <h1>Une riveteuse qui se sert seule</h1>
+    <p class="lead">Cinq façons de présenter des rivets aveugles tige en l'air, pour que le nez de la riveteuse vienne les chercher sans que la main les touche. Aucune n'utilise de vibration.</p>
+    <div class="warn"><span aria-hidden="true">⚠</span><div><b>Rien n'a encore été fabriqué ni testé.</b> Les cinq concepts sont conçus, chiffrés et animés en 3D. Tous les chiffres de cette page (temps, coûts, chances de succès) sont des estimations d'ingénieur, données avec leur fourchette. Les essais courts décrits plus bas servent justement à les confirmer ou à les abandonner.</div></div>
+    <div class="btns dl"><a class="btn primary" href="Rapport%20-%20Rivets%20orientes.pdf" download="Rapport - Rivets orientes.pdf">⬇ Télécharger le rapport PDF</a><span class="small">Le dossier complet à imprimer ou à transmettre (25 pages A4).</span></div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sommaire">
+  <div class="wrap">
+    <a href="#probleme">1. Le problème</a>
+    <a href="#idee">2. L'idée commune</a>
+    <a href="#solutions">3. Les cinq solutions</a>
+    <a href="#comparatif">4. Comparatif</a>
+    <a href="#commencer">5. Par où commencer</a>
+    <a href="#inconnues">6. Ce qu'on ne sait pas</a>
+    <a href="#existant">7. Déjà existant</a>
+    <a href="#vibration">8. Pas de vibration</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a class="det" href="#detail-crepiere">Crêpière</a>
+    <a class="det" href="#detail-ecluse">Écluse</a>
+    <a class="det" href="#detail-sablier">Sablier</a>
+    <a class="det" href="#detail-luge">Luge</a>
+    <a class="det" href="#detail-boussole">Boussole</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- 1. LE PROBLÈME -->
+<section class="blk" id="probleme">
+  <div class="wrap">
+    <h2><span class="num">1</span>Le problème</h2>
+    <div class="panel">
+      <p>Sur une ligne de production, des rivets aveugles de 4 × 11 mm (corps en aluminium, clou en inox) arrivent en vrac dans un bac de 900, et la riveteuse pneumatique à main n'a pas de chargeur. Pour chaque série, l'opérateur fouille le bac, sort une poignée de rivets emmêlés, la range à deux mains tiges en l'air, puis vient piquer chaque tige avec le nez de l'outil. Sur la seule vidéo disponible, une démonstration commentée de 14 secondes, cette préparation est estimée à environ 3 à 4 secondes par rivet et occupe la main gauche en permanence.</p>
+      <p class="goal">Ce qu'on cherche : que la riveteuse se serve seule. Le nez vient chercher un rivet déjà présenté tige en l'air, et la main ne touche plus le rivet.</p>
+      <p class="small">Contrainte posée par l'entreprise : aucune solution dont le principe est la vibration (bol vibrant, rail vibrant, secousses entretenues).</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2. L'IDÉE COMMUNE -->
+<section class="blk" id="idee">
+  <div class="wrap">
+    <h2><span class="num">2</span>L'idée commune aux cinq concepts</h2>
+    <div class="panel">
+      <p>Le rivet n'est pas symétrique : d'un côté une tige fine et longue, de l'autre un corps court et une collerette (la tête plate du rivet) de 8 mm de diamètre. Il a donc des positions qu'il devrait prendre de lui-même, sans qu'on le secoue : pendu par sa collerette, il a toujours la tige en bas ; posé à plat, seule la pointe de sa tige peut entrer dans un trou étroit ; en glissant sur une surface bien choisie, il devrait finir collerette devant (c'est la moins sûre des trois, elle reste à vérifier).</p>
+      <p>Chaque concept est conçu pour laisser le rivet prendre cet état naturel, par la gravité, le frottement ou un mouvement lent, puis pour le retourner ou le guider pour le présenter <b>tige en l'air, penchée vers l'opérateur</b>. Le dernier geste reste celui que l'opérateur fait déjà aujourd'hui : piquer une tige dressée avec le nez de l'outil.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. LES CINQ SOLUTIONS -->
+<section class="blk" id="solutions">
+  <div class="wrap">
+    <h2><span class="num">3</span>Les cinq solutions</h2>
+    <p class="small">Chaque carte résume le concept. Le détail (principe pas à pas, pièces, bilan de temps, risques) se trouve plus bas, et chaque concept a sa page 3D interactive et son film.</p>
+    <div class="cards">
+
+      <!-- CRÊPIÈRE -->
+      <article class="card" id="carte-crepiere">
+        <div class="pic"><span class="rk">1</span><img src="vignettes/crepiere.jpg" alt="Crêpière : cassette posée sur son socle, six files de rivets tiges en l'air, la riveteuse vient piquer une tige" loading="lazy"><ul class="facts"><li><span>Énergie</span><b>Aucune (manivelle)</b></li><li><span>Prototype</span><b>≈ 150 €</b></li><li><span>Essai décisif</span><b>≈ 1 h + 45 min</b></li><li><span>Confiance</span><b>Gain ≥ 0,5 s : ≈ 40 %</b></li></ul></div>
+        <div class="body">
+          <span class="tag">Proposition principale</span>
+          <h3>La Crêpière à rivets</h3>
+          <dl>
+            <dt>Principe</dt>
+            <dd>Une cassette plate à grille est conçue pour capter les rivets lâchés dessus : un rivet dont la tige entre dans une fente se pend par sa collerette, tige en bas, sans secousse. On rabat un couvercle qui emprisonne les collerettes, on retourne la cassette d'un tour de manivelle, et ses six files présentent les tiges en l'air, penchées de 30° vers l'opérateur.</dd>
+            <dt>L'opérateur</dt>
+            <dd>Verse 8 à 10 rivets par coup de pelle sur la grille, ferme le couvercle, tourne la manivelle, pose la cassette (78 rivets) sur son socle à hauteur de coude, puis pique. La main gauche reste libre pour la pièce.</dd>
+            <dt>Coût estimé</dt>
+            <dd>≈ 150 € (130 à 170 €) pour le prototype complet : 2 cassettes, berceau, socle, pelle. Environ une semaine. Maquette de décision : ≈ 15 €.</dd>
+            <dt>Confiance</dt>
+            <dd><b>Acquis par construction, à confirmer sur le tronçon imprimé :</b> l'orientation ne dépend pas du hasard, car un rivet pendu a toujours la tige en bas et le couvercle est conçu pour garder sa collerette prisonnière pendant le retournement. <b>À prouver :</b> le nombre de rivets captés par coup de pelle et le temps de piquage, qui décident du gain (de ≈ 2,3 s par rivet à rien du tout). Chance d'un gain d'au moins 0,5 s par rivet en production : ≈ 40 %, jugement d'ingénieur sans essai.</dd>
+            <dt>Essai qui tranche</dt>
+            <dd>Maquette en réglets dans le vrai bac (≈ 1 h) et test du piquage (≈ 45 min). <span class="go">On poursuit</span> si l'on capte en moyenne au moins 7 rivets par coup de pelle et si le piquage prend 1,3 s au plus avec 1 raté au plus sur 20. <span class="stop">On abandonne</span> l'argument « temps » sous 4 rivets par coup, ou au-delà de 1,5 s de piquage.</dd>
+          </dl>
+          <div class="btns">
+            <a class="btn primary" href="crepiere.html">Voir en 3D</a>
+            <a class="btn" href="crepiere.mp4">Voir le film</a>
+            <a class="btn" href="#detail-crepiere">Explications détaillées ↓</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ÉCLUSE -->
+      <article class="card" id="carte-ecluse">
+        <div class="pic"><span class="rk">2</span><img src="vignettes/ecluse.jpg" alt="Écluse : roue verticale à alvéoles sous le vrac, rivets portés pendant le demi-tour vers une file inclinée" loading="lazy"><ul class="facts"><li><span>Énergie</span><b>Moteur 24 V, lent</b></li><li><span>Prototype</span><b>380 à 560 €</b></li><li><span>Essai décisif</span><b>≈ 45 min</b></li><li><span>Confiance</span><b>Production : ≈ 35 %</b></li></ul></div>
+        <div class="body">
+          <span class="tag">Version automatique</span>
+          <h3>L'Écluse à la demande</h3>
+          <dl>
+            <dt>Principe</dt>
+            <dd>Une roue verticale lente passe sous un lit mince de vrac ; ses 18 alvéoles en entonnoir n'acceptent un rivet que par la pointe de sa tige. Après un demi-tour, le rivet tombe corps en premier dans une file où il pend par sa collerette, tige en l'air à 30°. La roue ne tourne que lorsque la file a une place.</dd>
+            <dt>L'opérateur</dt>
+            <dd>Verse le bac en 3 ou 4 doses dans une goulotte, puis ne fait plus que piquer. De temps en temps, il retire un rivet bloqué par une porte, moteur coupé.</dd>
+            <dt>Coût estimé</dt>
+            <dd>≈ 380 à 560 € pour le prototype, sécurité machine comprise ; 4 à 6 jours. Version d'atelier : ≈ 1,0 à 1,5 k€.</dd>
+            <dt>Confiance</dt>
+            <dd><b>Solide sur le papier :</b> la capture par la pointe et le passage de « tenu par la tige » à « tenu par le corps » au demi-tour relèvent de la géométrie, mais n'ont pas encore été essayés. <b>À prouver :</b> la part d'alvéoles qui attrapent un rivet sous un vrai lit de vrac, estimée entre 5 et 25 % ; en bas de fourchette, la roue ne suit pas une série rapide et le gain disparaît. Succès en production : ≈ 35 % (jugement).</dd>
+            <dt>Essai qui tranche</dt>
+            <dd>Un bloc percé d'alvéoles qu'on fait glisser sous le vrac (≈ 45 min). <span class="go">On poursuit</span> si au moins 20 % des alvéoles se remplissent, sans aucun rivet en double sur 60 passages. <span class="stop">On ne construit pas</span> sous 10 %.</dd>
+          </dl>
+          <div class="btns">
+            <a class="btn primary" href="ecluse.html">Voir en 3D</a>
+            <a class="btn" href="ecluse.mp4">Voir le film</a>
+            <a class="btn" href="#detail-ecluse">Explications détaillées ↓</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- SABLIER -->
+      <article class="card" id="carte-sablier">
+        <div class="pic"><span class="rk">3</span><img src="vignettes/sablier.jpg" alt="Sablier bercé : galette percée de bols, rivets assis tiges en l'air, la riveteuse pique la rangée avant" loading="lazy"><ul class="facts"><li><span>Énergie</span><b>Aucune (levier)</b></li><li><span>Prototype</span><b>≈ 170 €</b></li><li><span>Essai décisif</span><b>≈ 1 h</b></li><li><span>Confiance</span><b>Production : ≈ 30 %</b></li></ul></div>
+        <div class="body">
+          <span class="tag">Variante en deux temps</span>
+          <h3>Le Sablier bercé</h3>
+          <dl>
+            <dt>Principe</dt>
+            <dd>Une caisse transparente contient une galette percée de 70 bols coniques. Six allers-retours lents d'un levier font glisser le vrac sur la galette : un rivet dont la collerette passe au-dessus d'un bol devrait y tomber et s'y asseoir tige en l'air, et le vrac devrait ensuite passer au-dessus sans l'arracher. La galette pleine se pose sur une tablette inclinée à 35°, où la riveteuse pique directement.</dd>
+            <dt>L'opérateur</dt>
+            <dd>À chaque galette (≈ 45 à 65 rivets) : échange la galette pleine et la vide comme un tiroir, verse une pelletée, fait 6 allers-retours de levier de butée à butée, soit ≈ 33 s en tout (25 à 45 s). Puis il pique, rangée avant d'abord.</dd>
+            <dt>Coût estimé</dt>
+            <dd>≈ 170 € pour la maquette de présentation ; ≈ 300 à 400 € en version d'atelier.</dd>
+            <dt>Confiance</dt>
+            <dd><b>Raisonné, pas démontré :</b> le bol rend la bonne position stable et la mauvaise instable. <b>À prouver :</b> la part de bols bien remplis en 12 bascules (cible : 70 %), et que ce remplissage ne doit rien aux chocs de fin de course. Atout : il se dégrade lentement, une galette moins pleine reste utilisable. Succès en production : ≈ 30 % (jugement).</dd>
+            <dt>Essai qui tranche</dt>
+            <dd>Un bloc percé de trois formes de cellules, basculé à la main, avec et sans choc : 1 h d'essai (≈ 2 h de préparation, ≈ 30 €). <span class="go">On poursuit</span> si au moins 70 % des bols sont bien remplis en 12 bascules sans choc et si le piquage prend 1,3 s au plus. <span class="stop">On abandonne</span> sous 40 % après 20 bascules, ou si le remplissage dépend du choc.</dd>
+          </dl>
+          <div class="btns">
+            <a class="btn primary" href="sablier.html">Voir en 3D</a>
+            <a class="btn" href="sablier.mp4">Voir le film</a>
+            <a class="btn" href="#detail-sablier">Explications détaillées ↓</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- LUGE -->
+      <article class="card" id="carte-luge">
+        <div class="pic"><span class="rk">4</span><img src="vignettes/luge.jpg" alt="Luge à talon : piste inclinée à semelle rayée, rivets qui descendent en se tournant collerette devant" loading="lazy"><ul class="facts"><li><span>Énergie</span><b>Aucune (gravité)</b></li><li><span>Prototype</span><b>≈ 105 €</b></li><li><span>Essai décisif</span><b>5 min</b></li><li><span>Confiance</span><b>Effet : ≈ 35 à 45 %</b></li></ul></div>
+        <div class="body">
+          <span class="tag">Piste sans énergie à valider</span>
+          <h3>La Luge à talon</h3>
+          <dl>
+            <dt>Principe</dt>
+            <dd>Une petite piste inclinée à 22° reçoit une dose de 10 rivets. Sa semelle met la pointe de la tige sur du silicone qui freine et la collerette sur du plastique qui glisse : le rivet devrait se tourner collerette devant, comme une fléchette. Un virage fermé le pose corps en bas, une file le présente tige en l'air, et un détrompeur renvoie au bac les rivets mal tournés.</dd>
+            <dt>L'opérateur</dt>
+            <dd>Quand la file passe sous un repère, prend une pelle de 10 rivets et la vide dans la goulotte, sans secouer ni tapoter ; puis il pique.</dd>
+            <dt>Coût estimé</dt>
+            <dd>≈ 105 € pour le prototype, 2 jours ; ≈ 390 € en version d'atelier. L'essai décisif coûte ≈ 15 €.</dd>
+            <dt>Confiance</dt>
+            <dd><b>L'effet n'est pas démontré :</b> il repose sur un écart de frottement entre la pointe et la collerette, calculé et simulé de façon simplifiée, jamais observé. Chance que l'effet existe sur rivets isolés : ≈ 35 à 45 % ; que le dispositif complet tienne en production : ≈ 20 à 25 % (jugements). Si l'effet manque, le renvoi au bac permet encore un fonctionnement dégradé.</dd>
+            <dt>Essai qui tranche</dt>
+            <dd>Quatre plaquettes côte à côte, dont une lisse qui sert de témoin, filmées au ralenti : 5 minutes. <span class="go">On poursuit</span> si la semelle met au moins 11 rivets sur 12 collerette devant et fait au moins 25 points de mieux que la plaque lisse. <span class="stop">On abandonne</span> si l'écart est inférieur à 15 points ou si 2 rivets restent calés ; le Sablier prend alors sa place.</dd>
+          </dl>
+          <div class="btns">
+            <a class="btn primary" href="luge.html">Voir en 3D</a>
+            <a class="btn" href="luge.mp4">Voir le film</a>
+            <a class="btn" href="#detail-luge">Explications détaillées ↓</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- BOUSSOLE -->
+      <article class="card" id="carte-boussole">
+        <div class="pic"><span class="rk">5</span><img src="vignettes/boussole.jpg" alt="Boussole d'alu : vue de dessus du plateau, rivets orientés bout aluminium devant au-dessus des aimants" loading="lazy"><ul class="facts"><li><span>Énergie</span><b>2 moteurs, aimants</b></li><li><span>Prototype</span><b>390 à 540 €</b></li><li><span>Essai décisif</span><b>10 s, puis ≈ 1 h</b></li><li><span>Confiance</span><b>Effet : ≈ 50 %</b></li></ul></div>
+        <div class="body">
+          <span class="tag grey">Démonstrateur de principe</span>
+          <h3>La Boussole d'alu</h3>
+          <dl>
+            <dt>Principe</dt>
+            <dd>Le corps et la collerette en aluminium conduisent bien l'électricité, la tige inox environ quinze fois moins. Un champ magnétique qui défile sous un plateau devrait donc tirer surtout le bout aluminium : le rivet pivoterait collerette en avant, comme une aiguille de boussole, puis tomberait corps en bas au bord du plateau.</dd>
+            <dt>L'opérateur</dt>
+            <dd>Ici un présentateur : il verse 20 rivets en tas dans le puits central, sans les ranger ; un plateau lent les sort un par un ; on pique dans la fenêtre de sortie.</dd>
+            <dt>Coût estimé</dt>
+            <dd>≈ 390 à 540 € pour le démonstrateur (≈ 350 € en réutilisant le module de présentation de l'Écluse). Essai décisif : ≈ 70 €.</dd>
+            <dt>Confiance</dt>
+            <dd><b>Non démontré</b>, et la force en jeu n'est connue qu'à un facteur 5 près. Chance que l'effet existe sur rivets isolés : ≈ 50 % ; succès en production : ≈ 10 %, ce qui n'est pas l'objectif. Des aimants puissants n'entrent pas dans un atelier de tôlerie sans mesure du champ et sans avis de la médecine du travail. Présenté en vidéo seulement, sans chiffre de débit ni de gain.</dd>
+            <dt>Essai qui tranche</dt>
+            <dd>D'abord 10 secondes avec un aimant sur 20 rivets : <span class="stop">on abandonne</span> si la pointe d'un seul rivet est attirée. Puis 1 h contre deux témoins (rotor abaissé, rotor sans aimants) : <span class="go">on poursuit</span> si au moins 95 % des rivets pivotent collerette en avant, avec au moins 20 points d'écart sur chaque témoin, et si l'orientation s'inverse avec le sens du moteur. Sinon, la Boussole sort du dossier.</dd>
+          </dl>
+          <div class="btns">
+            <a class="btn primary" href="boussole.html">Voir en 3D</a>
+            <a class="btn" href="boussole.mp4">Voir le film</a>
+            <a class="btn" href="#detail-boussole">Explications détaillées ↓</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- 4. COMPARATIF -->
+<section class="blk" id="comparatif">
+  <div class="wrap">
+    <h2><span class="num">4</span>Comparatif</h2>
+    <p class="scrollhint">Faites glisser le tableau vers la gauche pour voir toutes les colonnes →</p>
+    <div class="tbl">
+      <table class="cmp">
+        <thead><tr><th>Concept</th><th>Rôle</th><th>Énergie</th><th>Coût du prototype</th><th>Confiance (jugement, sans essai)</th><th>Essai décisif</th></tr></thead>
+        <tbody>
+          <tr><td>Crêpière</td><td>Proposition principale</td><td>Aucune (manivelle)</td><td class="c">≈ 150 €<br><span class="small">130 à 170 €</span></td><td>Orientation certaine. Gain ≥ 0,5 s par rivet : ≈ 40 %</td><td>Maquette dans le vrai bac + test du piquage<br><b>≈ 1 h + 45 min</b></td></tr>
+          <tr><td>Écluse</td><td>Version automatique</td><td>Moteur 24 V, 4 tr/min</td><td class="c">380 à 560 €</td><td>Succès en production : ≈ 35 %</td><td>Bloc « roue déroulée » sous le vrac<br><b>≈ 45 min</b></td></tr>
+          <tr><td>Sablier bercé</td><td>Variante en deux temps</td><td>Aucune (levier amorti)</td><td class="c">≈ 170 €<br><span class="small">atelier : 300 à 400 €</span></td><td>Succès en production : ≈ 30 %</td><td>Bloc à trois cellules, avec et sans choc<br><b>≈ 1 h</b></td></tr>
+          <tr><td>Luge à talon</td><td>Piste sans énergie à valider</td><td>Aucune (gravité)</td><td class="c">≈ 105 €</td><td>Effet : ≈ 35 à 45 %. Dispositif en production : ≈ 20 à 25 %</td><td>Quatre plaquettes dont une témoin<br><b>5 min</b></td></tr>
+          <tr><td>Boussole d'alu</td><td>Démonstrateur de principe</td><td>2 moteurs 24 V, 132 aimants</td><td class="c">390 à 540 €</td><td>Effet : ≈ 50 %. Production : ≈ 10 % (pas l'objectif)</td><td>Test de l'aimant (10 s), puis disque avec deux témoins<br><b>≈ 1 h</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin-top:.7em">Les pourcentages sont des jugements d'ingénieur portés sans aucun essai ; ils servent à classer les priorités, pas à promettre un résultat. Coûts : prix publics courants des pièces, main-d'œuvre interne non comptée.</p>
+  </div>
+</section>
+
+<!-- 5. PAR OÙ COMMENCER -->
+<section class="blk" id="commencer">
+  <div class="wrap">
+    <h2><span class="num">5</span>Par où commencer</h2>
+    <p>Ces essais se font <b>avant toute fabrication</b>. Les trois premiers servent aux cinq concepts ; les suivants peuvent chacun arrêter un concept en une heure au plus. Tous se font ganté, sans secouer, devant un témoin, et les résultats se notent en minimum, maximum et moyenne.</p>
+    <ol class="steps">
+      <li>
+        <h3>Mesurer 20 rivets du lot et faire le test de l'aimant</h3>
+        <div class="meta"><span><b>Durée :</b> ≈ 1 h</span><span><b>Matériel :</b> pied à coulisse, micromètre, balance au centième de gramme, un aimant néodyme (2 à 5 €), une plaque qu'on incline</span></div>
+        <p>On mesure le diamètre et l'épaisseur de la collerette, la longueur sous tête, les diamètres du corps et de la tige (minimum absolu), la longueur totale, la masse, la pente à laquelle la collerette glisse sur les plastiques prévus, et le profil du nez de la riveteuse. On approche l'aimant de la pointe de chaque rivet.</p>
+        <p><b>Ce que ça décide :</b> les quelques cotes étroites de tous les concepts (largeur des fentes, hauteur de la chambre de collerette, profondeur des bols). Si la pointe d'un seul rivet sur 20 est attirée, la Boussole est abandonnée.</p>
+      </li>
+      <li>
+        <h3>Chronométrer le geste actuel en production</h3>
+        <div class="meta"><span><b>Durée :</b> ≈ 30 min</span><span><b>Matériel :</b> un chronomètre, un collègue</span></div>
+        <p>Vingt poignées réelles (fouille, rangement, piquage), sans caméra visible et sans commentaire.</p>
+        <p><b>Ce que ça décide :</b> la référence de tous les gains. Celle du dossier (3,0 à 3,8 s par rivet) vient d'une démonstration commentée ; si le rangement réel prend 2 s au lieu de 4, tous les gains baissent d'environ un tiers.</p>
+      </li>
+      <li>
+        <h3>Test zéro : piquer des rivets posés sur des tiges fixes</h3>
+        <div class="meta"><span><b>Durée :</b> ≈ 45 min</span><span><b>Matériel :</b> un bloc de bois de 40 mm percé de trous de 4,6, 5,0 et 5,5 mm, des cales donnant 25°, 30° et 35°, la riveteuse et les gants du poste</span></div>
+        <p>Vingt piquages par configuration, sans main gauche, comparés à vingt rivets pris « à sa façon ». On note le temps entre le départ de l'outil et le rivet dans le nez, les ratés, et l'angle réel du nez. <a href="demo.html">Voir le test zéro en 3D</a> · <a href="demo.mp4">film</a>.</p>
+        <p><b>Ce que ça décide :</b> le piquage sur tige fixe porte 60 à 75 % du gain de tous les concepts. Au plus 1,3 s : les estimations tiennent. Au-delà de 1,5 s : tous les gains sont à diviser par deux, et l'argument devient l'ergonomie (main gauche libre, plus de fouille).</p>
+      </li>
+      <li>
+        <h3>Crêpière : maquette de pêche dans le vrai bac</h3>
+        <div class="meta"><span><b>Durée :</b> 30 min de montage + 30 min d'essai</span><span><b>Matériel :</b> ≈ 15 € : réglets inox, cornière, rondelles, forets servant de cales, pinces, un gobelet coupé en pelle</span></div>
+        <p>Trente coups de pelle sans secouer au-dessus du bac à moitié plein ; on compte les rivets pendus. Puis on retourne le « sandwich » à la main et on vérifie qu'aucun rivet ne se retourne.</p>
+        <p><b>Ce que ça décide :</b> au moins 7 rivets par coup en moyenne : on imprime un tronçon à deux files puis le prototype. De 4 à 7 : seulement si la recharge peut se faire pendant un temps mort du cycle. Moins de 4 : arrêt, on se replie sur l'Écluse ou le Sablier.</p>
+      </li>
+      <li>
+        <h3>Luge : quatre plaquettes et une plaque témoin</h3>
+        <div class="meta"><span><b>Durée :</b> 5 min d'essai, 10 min de lecture vidéo (préparation la veille)</span><span><b>Matériel :</b> ≈ 15 € : une planche inclinable, quatre plaquettes sur silicone, un téléphone en ralenti</span></div>
+        <p><b>Ce que ça décide :</b> si la semelle bat nettement la plaque lisse, la Luge devient la variante sans énergie ; sinon le Sablier prend ce rôle.</p>
+      </li>
+      <li>
+        <h3>Boussole : disque d'aimants contre deux témoins (seulement si l'aimant n'a attiré aucune pointe)</h3>
+        <div class="meta"><span><b>Durée :</b> ≈ 1 h</span><span><b>Matériel :</b> ≈ 70 € : une couronne de 36 aimants, une perceuse à colonne, une plaque fixe, un téléphone en ralenti ; montage des aimants hors de l'atelier</span></div>
+        <p><b>Ce que ça décide :</b> l'existence même du démonstrateur. Sans écart net avec les témoins, il ne figure pas dans la présentation.</p>
+      </li>
+      <li>
+        <h3>Sablier : bloc à trois cellules (si la Luge échoue)</h3>
+        <div class="meta"><span><b>Durée :</b> ≈ 1 h d'essai, ≈ 2 h de préparation</span><span><b>Matériel :</b> ≈ 30 € : un bloc de polyéthylène percé, un bac vide basculé sur un tube, deux blocs de mousse</span></div>
+        <p><b>Ce que ça décide :</b> la forme de cellule à retenir, et la preuve que le remplissage ne vient pas d'un choc.</p>
+      </li>
+      <li>
+        <h3>Écluse : bloc « roue déroulée » (si la Crêpière capte trop peu ou si la cadence l'exige)</h3>
+        <div class="meta"><span><b>Durée :</b> ≈ 45 min</span><span><b>Matériel :</b> un bloc percé de 12 alvéoles, un plateau en carton, 300 rivets</span></div>
+        <p><b>Ce que ça décide :</b> si la roue peut suivre la cadence, avant d'engager 380 à 560 € et une machine par poste.</p>
+      </li>
+    </ol>
+
+    <div class="say">
+      <div class="panel yes">
+        <h3>Ce qu'il faut dire</h3>
+        <ul>
+          <li>« Le rivet sait déjà comment il veut se tenir ; on a arrêté de le combattre. »</li>
+          <li>Les chiffres mesurés par soi-même, avec leur dispersion (minimum et maximum sur 20 essais).</li>
+          <li>« Voici les antériorités les plus proches que j'ai trouvées », en les citant soi-même.</li>
+          <li>Pour chaque concept : ce qui est prouvé, ce qui ne l'est pas, et l'essai qui le dira.</li>
+          <li>La demande : un mois d'essai en parallèle sur un poste, et le budget du prototype choisi.</li>
+        </ul>
+      </div>
+      <div class="panel no">
+        <h3>Ce qu'il ne faut pas dire</h3>
+        <ul>
+          <li>Un gain en secondes qui n'a pas été mesuré.</li>
+          <li>« Ça marche » sans chiffre d'essai.</li>
+          <li>« Aucune antériorité » (dire plutôt : « je n'en ai pas trouvé d'identique »).</li>
+          <li>« Oscillation », « secousse » : parler de bascule lente, de rotation lente, de gravité.</li>
+          <li>Pour la Boussole : un débit ou un gain. C'est un démonstrateur.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. CE QU'ON NE SAIT PAS ENCORE -->
+<section class="blk" id="inconnues">
+  <div class="wrap">
+    <h2><span class="num">6</span>Ce qu'on ne sait pas encore</h2>
+    <div class="two">
+      <div class="panel">
+        <h3>Les inconnues du terrain</h3>
+        <p>Plusieurs questions posées au poste resteront sans réponse dans les délais. Les concepts ont été conçus pour fonctionner quelle que soit la réponse, mais certaines pèsent sur les chiffres :</p>
+        <ul>
+          <li><b>Le nombre de rivets par pièce, la cadence et l'existence d'un temps mort dans le cycle.</b> Si la recharge peut se faire pendant un temps mort, la Crêpière passe de 0,5 à 1,7 s de recharge par rivet à presque rien ; si les pièces s'enchaînent vite, l'Écluse peut ne pas suivre.</li>
+          <li><b>Le sens de pose</b> (nez vers le bas, horizontal, par en dessous) et <b>si l'outil est reposé</b> entre deux pièces.</li>
+          <li><b>Le diamètre du nez</b> de la riveteuse, l'effort pour enfiler la tige et la force qui retient le rivet dans le nez : ils fixent l'écart entre tiges voisines et le guide du nez, prévus interchangeables.</li>
+          <li><b>La place réelle autour du bac</b>, estimée sur vidéo : tous les emplacements sont à recaler au mètre.</li>
+        </ul>
+        <p>Deux faits sont en revanche confirmés : le clou cassé part à l'arrière de l'outil (il ne peut pas boucher un présentoir), et un capteur compte déjà chaque rivet posé.</p>
+      </div>
+      <div class="panel">
+        <h3>Ce que les estimations supposent</h3>
+        <ul>
+          <li><b>La référence</b> de 3,0 à 3,8 s par rivet vient d'une démonstration commentée de 14 s, pas d'un chronométrage en production. Si le rangement réel prend 2 s au lieu de 4, elle tombe à 2,8 à 3,4 s.</li>
+          <li><b>Le temps de piquage sur une tige fixe</b>, jamais mesuré, porte 60 à 75 % du gain.</li>
+          <li><b>Les cotes du lot</b> (collerette, longueur sous tête, tige) viennent des normes et catalogues, pas de mesures.</li>
+          <li>Chaque concept a en plus une inconnue propre : rivets captés par coup de pelle (Crêpière), taux de capture des alvéoles (Écluse), taux de remplissage des bols (Sablier), écart de frottement (Luge), force sur l'aluminium (Boussole).</li>
+        </ul>
+        <p>Les gains ne comptent pas ce qui ne se chiffre pas encore : la main gauche libre pendant tout le piquage, la fin de la fouille bras tendu dans le bac, et le piquage à hauteur de coude.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:26px">Fourchettes de temps par rivet, telles que le dossier de conception les donne</h3>
+    <p class="scrollhint">Faites glisser le tableau vers la gauche pour voir toutes les colonnes →</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Concept</th><th>Temps par rivet estimé</th><th>Gain estimé (référence 3,0 à 3,8 s)</th><th>Gain estimé (référence prudente)</th></tr></thead>
+        <tbody>
+          <tr><td><b>Crêpière</b></td><td>1,5 à 3,2 s<br><span class="small">1,05 à 1,55 s si la recharge tombe dans un temps mort</span></td><td>Favorable : 1,5 à 2,3 s<br>Médian : 1,0 à 1,8 s<br>Défavorable : −0,2 à +0,6 s</td><td>(2,8 à 3,4 s)<br>1,3 à 1,9 s · 0,8 à 1,4 s · −0,4 à +0,2 s</td></tr>
+          <tr><td><b>Écluse</b></td><td>Favorable : 1,0 à 1,4 s<br>Médian : 1,5 à 1,8 s<br>Défavorable : 2 s et plus, jusqu'à 16 s en série rapide</td><td>1,6 à 2,8 s · 1,2 à 2,3 s · nul ou négatif</td><td>(2,8 à 3,4 s)<br>1,4 à 2,4 s · 1,0 à 1,9 s · nul ou négatif</td></tr>
+          <tr><td><b>Sablier</b></td><td>Favorable (90 % de bols pleins) : 1,5 à 2,1 s<br>Nominal (70 %) : 1,7 à 2,3 s<br>Mauvais (40 %) : 2,7 à 3,3 s</td><td>0,9 à 2,3 s · 0,7 à 2,1 s · −0,3 à +1,1 s</td><td>(2,8 à 3,4 s)<br>0,7 à 1,9 s · 0,5 à 1,7 s · −0,5 à +0,7 s</td></tr>
+          <tr><td><b>Luge</b></td><td>1,4 à 2,3 s</td><td>0,7 à 2,4 s</td><td>(≈ 2,5 s)<br>0,2 à 1,1 s</td></tr>
+          <tr><td><b>Boussole</b></td><td colspan="3">Aucun chiffre annoncé : c'est un démonstrateur de principe. Seul le taux d'orientation mesuré contre témoin sera présenté.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin-top:.7em">Ces fourchettes servent à choisir quoi essayer en premier. Aucune ne doit être présentée comme un résultat tant que le chronométrage en production et le test zéro n'ont pas été faits.</p>
+  </div>
+</section>
+
+<!-- 7. DÉJÀ EXISTANT -->
+<section class="blk" id="existant">
+  <div class="wrap">
+    <h2><span class="num">7</span>Ce qui existe déjà</h2>
+    <div class="two">
+      <div class="panel">
+        <h3>Dans le commerce</h3>
+        <ul>
+          <li><b>Des postes d'accostage motorisés</b> : on plonge le nez de la riveteuse dans un réceptacle qui lui donne un rivet déjà orienté. Ils sont souvent liés à une marque de rivets ou à une riveteuse à aspiration, et vendus sur devis (ordre de grandeur de 5 à 10 k€, non vérifié).</li>
+          <li><b>Des alimentateurs industriels sans vibration</b> (bols centrifuges, élévateurs à marches, disques à encoches, tambours à aubes) : estimations de marché de 3 à 40 k€ selon le type, non vérifiées.</li>
+          <li><b>Des rivets livrés sur bande</b> avec un outil dédié, à partir d'environ 2 900 $ : il faut alors changer d'approvisionnement.</li>
+          <li>La plupart des alimentateurs de rivets du marché utilisent un <b>bol vibrant</b>, exclu ici.</li>
+        </ul>
+        <p>Dans la veille réalisée, la seule façon d'éviter une machine d'orientation est de changer de conditionnement (rivets sur bande ou pré-enfilés), ce qui change aussi le fournisseur ou l'outil.</p>
+      </div>
+      <div class="panel">
+        <h3>Deux brevets à citer pour la Crêpière</h3>
+        <p><b>US10105751B2</b>, « Rivet dispenser and method for loading rivets into handheld rivet gun » : une réglette à rainures, tenue dans une main, d'où dépassent les tiges ; on enfile le nez sur une tige et on retire le rivet. D'après les informations publiques consultées, il apparaît comme en vigueur aux États-Unis seulement (expiration estimée en 2036), avec des revendications de procédé ; ce statut est à confirmer par le service de propriété industrielle. La Crêpière en diffère : elle est posée sur un socle fixe, faite de plusieurs pièces, et se remplit depuis le vrac.</p>
+        <p><b>EP3856450B1</b> (équivalent américain US10828754B2), « Fastener dispenser and presentation via removable magazine » : un magasin amovible à fentes de retenue et de présentation, avec une sortie courbe qui dégage la fixation de tête. Délivré en 2025, il <b>apparaît comme maintenu en France d'après les informations publiques consultées</b> (expiration estimée en 2039), ce que le service de propriété industrielle devra confirmer. C'est l'antériorité la plus proche : le bec courbe de la Crêpière s'en rapproche fortement ; elle en diffère par l'absence de poignée tenue à la main et de parois qui serrent la fixation.</p>
+        <p class="small">Lecture technique de résumés des revendications, avec les statuts affichés par une base publique : ce n'est pas un avis juridique. <b>Une vérification par le service de propriété industrielle est à prévoir avant tout déploiement ou toute diffusion hors de l'entreprise</b>, en priorité sur le brevet européen.</p>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:20px">
+      <h3>Ce qui est nouveau dans la proposition</h3>
+      <p>Chaque brique de la Crêpière existe séparément : le rivet aveugle qui pend tige en bas dans un rail à fente, la plaque qui capte puis qu'on retourne (dans les semoirs), le rail en T, la réglette qui tient les têtes, la sortie courbe. Ce que nous n'avons pas trouvé, c'est leur assemblage : capter des rivets aveugles pendus, <b>sans secousse</b>, sur une grille qui <b>devient elle-même la lèvre du chargeur</b> au retournement, de sorte que, par conception, la collerette n'est jamais libre et qu'aucun rivet ne devrait pouvoir se présenter à l'envers ; et un retournement bout pour bout qui sépare l'endroit où les rivets s'accumulent de celui où on les pique. Cette recherche n'est pas exhaustive.</p>
+      <p class="small">Pour les autres concepts : les roues à poches et les tambours à rivets existent (US7552668B1, US4592136, ce dernier expiré) ; l'Écluse y ajoute l'arrêt commandé par la présence du dernier rivet et le passage de la tige au corps au demi-tour. Les plaques à alvéoles existent, toujours remplies en secouant ; nous n'en avons pas trouvé remplie par bascule lente et servant directement de présentoir (Sablier). Pour la Boussole, les plus proches sont US4480739 / EP0032688 et DE4315373C2 ; nous n'avons pas trouvé d'orientation d'une pièce par sa seule moitié conductrice. Pour la Luge, une recherche d'antériorité ciblée reste à faire.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8. VIBRATION -->
+<section class="blk" id="vibration">
+  <div class="wrap">
+    <h2><span class="num">8</span>Respect de la règle « pas de vibration »</h2>
+    <div class="tbl">
+      <table class="novw">
+        <tbody>
+          <tr><td><b>Crêpière</b></td><td>Gravité et un retournement manuel unique. Seul risque : un opérateur qui secouerait la grille ; la consigne « lâcher, ne pas secouer » est écrite et les essais se font sans secousse, devant témoin.</td></tr>
+          <tr><td><b>Écluse</b></td><td>Rotation lente et continue (4 tours par minute), moteur sans balourd, aucune butée de choc : le plus indiscutable des cinq.</td></tr>
+          <tr><td><b>Sablier</b></td><td>Une bascule lente de 70° en ≈ 1,5 s par geste (≈ 0,3 Hz, contre 50 à 100 Hz pour un bol vibrant), vitesse plafonnée par un amortisseur non réglable, butées amorties ; l'essai compare avec et sans choc pour prouver que le choc n'est pas le principe. Le plus exposé des cinq, d'où le choix du levier manuel.</td></tr>
+          <tr><td><b>Luge</b></td><td>Gravité seule sur une pente fixe ; les essais se font sans aucun tapotement.</td></tr>
+          <tr><td><b>Boussole</b></td><td>Force sans contact due au champ qui défile ; plateau porté par un bâti séparé du rotor ; deux témoins et l'inversion du sens de rotation, filmés, doivent prouver que ce n'est pas une vibration (une vibration n'a pas de sens).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EXPLICATIONS DÉTAILLÉES ===================== -->
+<section class="blk" id="details">
+  <div class="wrap">
+    <h2>Explications détaillées</h2>
+    <p class="small">Pour qui veut creuser : principe physique, fonctionnement pas à pas, geste de l'opérateur, pièces, coût, bilan de temps, points forts, risques et essai décisif. Les images sont extraites des pages 3D ; les pièces nouvelles y sont en orange.</p>
+
+    <!-- DÉTAIL CRÊPIÈRE -->
+    <article class="detail" id="detail-crepiere">
+      <header>
+        <div><span class="tag">1 · Proposition principale</span><h2>La Crêpière à rivets</h2></div>
+        <div class="btns" style="margin-top:0"><a class="btn primary" href="crepiere.html">Ouvrir la page 3D interactive</a></div>
+      </header>
+      <div class="vid"><video controls preload="metadata" playsinline poster="vignettes/crepiere.jpg" src="crepiere.mp4">Votre navigateur ne lit pas la vidéo : <a href="crepiere.mp4">ouvrir le film</a>.</video></div>
+      <p class="print-only small">Film : crepiere.mp4 · Page 3D : crepiere.html</p>
+
+      <h4>Le principe physique</h4>
+      <p>Un rivet libre qui pend par sa collerette a toujours la tige en bas : son centre de gravité se trouve à environ 3 mm sous l'appui de la collerette. Une grille dont les fentes (3,2 mm) laissent passer la tige mais pas la collerette (8 mm) capte donc les rivets dans le bon sens, par simple gravité. Il reste à les retourner sans les lâcher : un couvercle rabattu enferme chaque collerette dans une chambre de 1,7 mm de haut, où elle ne peut plus basculer. Après le retournement, la grille qui captait devient la lèvre qui retient les rivets dans leur file, et les tiges pointent vers le haut.</p>
+
+      <h4>Pas à pas</h4>
+      <div class="figs">
+        <figure><img src="captures/crepiere/01-peche_7.jpg" alt="Pelle-doseuse qui verse des rivets sur la grille ouverte, au-dessus du bac" loading="lazy"><figcaption><b>1. La pêche.</b> Une pelle-doseuse prend 8 à 10 rivets dans le bac et les verse sur la grille, posée dans son berceau au-dessus du bac. Plus aucune main dans le vrac.</figcaption></figure>
+        <figure><img src="captures/crepiere/02-principe_12.jpg" alt="Vue au ralenti d'un rivet couché dont la tige plonge dans une fente de la grille" loading="lazy"><figcaption><b>2. Le rivet se pend.</b> Un rivet couché glisse sur la grille ; sa tige plonge dans une fente et il se pend par sa collerette, tige en bas. C'est sa position stable : aucune secousse ne devrait être nécessaire.</figcaption></figure>
+        <figure><img src="captures/crepiere/03-coupe_21_s.jpg" alt="Coupe de la cassette fermée montrant les collerettes prisonnières entre grille et couvercle" loading="lazy"><figcaption><b>3. La prison de collerette (coupe).</b> Couvercle fermé, chaque collerette est enfermée entre la grille (en bleu) et le couvercle (en orange), dans une chambre de 1,7 mm. Elle n'a plus la place de se retourner.</figcaption></figure>
+        <figure><img src="captures/crepiere/04-auto_26.jpg" alt="Retournement de la cassette d'un demi-tour, flèche orange" loading="lazy"><figcaption><b>4. Le retournement.</b> Un tour de manivelle (192°) retourne la cassette. Les rivets restent captifs et descendent leur file vers le bec, où chacune des six fenêtres présente un rivet.</figcaption></figure>
+        <figure class="wide"><img src="captures/crepiere/05-piquage_36-5.jpg" alt="Gros plan : le nez de la riveteuse pique une tige dans la cassette posée sur son socle" loading="lazy"><figcaption><b>5. Le service.</b> Posée sur son socle à hauteur de coude, la cassette présente six tiges penchées de 30° vers l'opérateur. Le nez descend sur une tige, s'arrête sur la collerette, repart avec le rivet ; le suivant doit alors glisser dans la fenêtre.</figcaption></figure>
+      </div>
+
+      <div class="cols">
+        <div>
+          <h4>Ce que fait l'opérateur</h4>
+          <p><b>Pour chaque rivet</b> (≈ 1,0 à 1,5 s, contre 2,2 s aujourd'hui pour l'approche et l'enfilage) : amener le nez sur une tige offerte, l'enfiler jusqu'à la collerette, retirer. La main gauche tient la pièce.</p>
+          <p><b>À chaque recharge</b> (78 rivets, deux cassettes en alternance) : poser la cassette vide au berceau, tourner la manivelle, ouvrir le couvercle, verser quelques coups de pelle sans secouer, refermer (« clic »), tourner, poser la cassette au socle. Quatre gestes de recharge et deux transferts ; environ 9,5 s de temps fixe, plus 2,5 à 4 s par coup de pelle. Un verrou empêche de tourner si le couvercle n'est pas fermé.</p>
+          <h4>Pièces et fabrication</h4>
+          <ul>
+            <li><b>Cassette</b> (×2), ≈ 178 × 156 × 27 mm, ≈ 0,7 kg chargée : grille, couvercle à languettes, bec en S portant 6 fenêtres, joues avec tourillons, manivelle, loquet.</li>
+            <li><b>Berceau</b> fixé au-dessus du bac (remplissage et retournement) et <b>socle</b> incliné réglable de 32 à 42°, sur un bras à hauteur de coude.</li>
+            <li><b>Pelle-doseuse</b> attachée au berceau.</li>
+            <li>Prototype imprimé en 3D (PETG, ruban PTFE sur les faces de glissement), ≈ 50 h d'impression ; version d'atelier en POM usiné et joues en aluminium découpé.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Coût</h4>
+          <p>Prototype complet ≈ 150 € (130 à 170 €) ; environ une semaine (dessin 1,5 à 2 jours après les mesures, 3 jours d'impression, 3 h de montage). Version d'atelier : 300 à 600 € par cassette en POM usiné. La décision se prend avant, avec la maquette à ≈ 15 € et un tronçon imprimé à deux files (≈ 10 €).</p>
+          <h4>Bilan de temps par rivet</h4>
+          <p>Piquage 1,0 à 1,5 s + recharge 0,5 à 1,7 s = <b>1,5 à 3,2 s par rivet</b>, contre 3,0 à 3,8 s aujourd'hui. Le gain va de ≈ 2,3 s à rien du tout ; il se joue sur le nombre de rivets captés par coup de pelle, estimé entre 3 et 8. Si la recharge tombe dans un temps mort du cycle : 1,05 à 1,55 s. À 1 s de gain, on gagne 15 min par bac de 900.</p>
+          <div class="box ok"><h4>Points forts</h4><ul>
+            <li>Orientation assurée par construction (à confirmer par l'essai de retournement) : aucun rivet ne devrait se présenter à l'envers.</li>
+            <li>Aucune énergie, aucune machine, rien qui pince fort.</li>
+            <li>Main gauche libre, plus de fouille bras tendu.</li>
+            <li>Peu coûteux, démontrable en direct.</li></ul></div>
+        </div>
+      </div>
+      <div class="box ko"><h4>Risques et limites</h4><ul>
+        <li><b>Capture trop faible</b> : si la pelle ne fait pendre que 3 rivets par coup, la recharge mange le gain. C'est le risque n° 1.</li>
+        <li><b>Recharge au milieu d'une pièce</b> s'il n'existe pas de temps mort : d'où les deux cassettes et un repère « recharge à prévoir ».</li>
+        <li><b>Angle du nez</b> : si l'opérateur arrive à 45° sur une tige à 30°, il faut reprendre le geste ; le socle est réglable pour cela.</li>
+        <li>Rivets couchés qui bloquent la fermeture, usure des fentes imprimées (un calibre « ne passe pas » de 3,6 mm la contrôle), implantation non mesurée.</li>
+        <li>Les premières semaines, le piquage sans main gauche peut être plus lent que le geste actuel.</li>
+        <li>Propriété industrielle : brevet européen proche, qui apparaît comme maintenu en France d'après les informations publiques consultées (à confirmer, voir § 7).</li></ul></div>
+      <div class="box acc"><h4>L'essai qui tranche</h4>
+        <p><b>Test zéro</b> (45 min) : <span class="go">GO</span> si le meilleur montage donne un piquage de 1,3 s au plus et 1 raté au plus sur 20 ; <span class="stop">STOP</span> comme gain de temps au-delà de 1,5 s ou de 2 ratés sur 20.</p>
+        <p><b>Pêche</b> (30 coups de pelle, maquette puis tronçon imprimé) : <span class="go">GO</span> si au moins 7 rivets pendus en moyenne, et au moins 5 sur 80 % des coups ; de 4 à 7, seulement si la recharge est masquée ; <span class="stop">STOP</span> sous 4.</p>
+        <p><b>Retournement</b> (10 retournements, tronçon à deux files) : 0 rivet à l'envers, 1 blocage au plus sur 30. Avant toute démonstration : 50 piquages d'affilée sans raté, filmés.</p></div>
+      <p class="backtop"><a href="#solutions">↑ Retour aux cinq solutions</a></p>
+    </article>
+
+    <!-- DÉTAIL ÉCLUSE -->
+    <article class="detail" id="detail-ecluse">
+      <header>
+        <div><span class="tag">2 · Version automatique</span><h2>L'Écluse à la demande</h2></div>
+        <div class="btns" style="margin-top:0"><a class="btn primary" href="ecluse.html">Ouvrir la page 3D interactive</a></div>
+      </header>
+      <div class="vid"><video controls preload="metadata" playsinline poster="vignettes/ecluse.jpg" src="ecluse.mp4">Votre navigateur ne lit pas la vidéo : <a href="ecluse.mp4">ouvrir le film</a>.</video></div>
+      <p class="print-only small">Film : ecluse.mp4 · Page 3D : ecluse.html</p>
+
+      <h4>Le principe physique</h4>
+      <p>Posé à plat, un rivet présente toujours la pointe de sa tige à un trou : la collerette, trop large, ne peut pas y entrer. Une alvéole faite d'un entonnoir de 8,6 mm puis d'un trou de 3,4 mm n'accepte donc un rivet que tige la première. La roue porte ensuite ce rivet sur un demi-tour : en bas, il n'est plus tenu par sa tige mais tombe par son corps. C'est un relais purement géométrique, sans pince ni air comprimé. Le rivet arrive dans une file en T où il pend par sa collerette, comme sur un rail, et la file le présente tige en l'air.</p>
+
+      <h4>Pas à pas</h4>
+      <div class="figs">
+        <figure><img src="captures/ecluse/01-versement_3.jpg" alt="Versement du bac dans la goulotte, le vrac s'étale sur le plateau" loading="lazy"><figcaption><b>1. Le versement.</b> On vide le bac en 3 ou 4 doses dans une goulotte : le vrac s'étale en lit mince (30 mm au plus) sur un plateau, au-dessus de la roue.</figcaption></figure>
+        <figure><img src="captures/ecluse/02-coupe_13_s.jpg" alt="Coupe de la roue sous le lit de vrac, un rivet logé tige la première dans une alvéole, avec ses cotes" loading="lazy"><figcaption><b>2. La capture (coupe).</b> La roue passe sous le lit ; un rivet est entré tige la première dans une alvéole en entonnoir (8,6 mm, puis un trou de 3,4 mm). Une brosse balaie ceux qui sont mal logés.</figcaption></figure>
+        <figure><img src="captures/ecluse/03-demitour_20_s.jpg" alt="Roue en transparence, capot de jante qui retient les rivets pendant le demi-tour" loading="lazy"><figcaption><b>3. Le demi-tour.</b> La roue tourne à 4 tours par minute ; un capot retient le rivet pendant le demi-tour. En bas, il est tenu par son corps et non plus par sa tige.</figcaption></figure>
+        <figure><img src="captures/ecluse/04-chute_25_s.jpg" alt="Rivet qui tombe corps en premier dans la station d'entrée de la file" loading="lazy"><figcaption><b>4. La chute et l'arrêt.</b> Le rivet tombe corps en premier dans une station d'entrée à une place. Tant qu'elle est occupée, la roue s'arrête au cran, entre deux alvéoles : elle ne peut ni bourrer la file ni tourner pour rien.</figcaption></figure>
+        <figure class="wide"><img src="captures/ecluse/05-piquage_38.jpg" alt="File en T inclinée, fer à cheval orange qui guide le nez de la riveteuse sur le rivet de tête" loading="lazy"><figcaption><b>5. Le piquage.</b> Pendus par leur collerette, les rivets descendent la file ; un profil en S isole celui de tête, tige à 30°. Un guide en fer à cheval est prévu pour centrer le nez sans qu'il faille viser.</figcaption></figure>
+      </div>
+
+      <div class="cols">
+        <div>
+          <h4>Ce que fait l'opérateur</h4>
+          <p><b>3 à 4 fois par bac</b> : prendre le bac, le basculer sur une barre d'accroche jusqu'au repère MAXI, le reposer (6 à 8 s par dose, soit 0,02 à 0,05 s par rivet).</p>
+          <p><b>Pour chaque rivet</b> : amener le nez dans le fer à cheval, enfiler la tige, retirer ; la file avance d'un pas. La main gauche ne touche aucun rivet.</p>
+          <p><b>Si le voyant est allumé et que le drapeau ne tourne pas</b> : ouvrir la porte (le moteur se coupe), tourner le bouton à l'envers, retirer le rivet bloqué.</p>
+          <h4>Pièces et fabrication</h4>
+          <ul>
+            <li>Roue en POM de 140 mm à 18 alvéoles, arbre, limiteur de couple, étoiles-râteaux en inox, brosse.</li>
+            <li>Plateau, goulotte, barre d'accroche, couvercle transparent.</li>
+            <li>Station d'entrée à palette et contact, file en T en POM à profil en S, fer à cheval interchangeable.</li>
+            <li>Motoréducteur 24 V, deux interrupteurs de sécurité, voyants, carter. Encombrement ≈ 255 × 230 × 335 mm.</li>
+            <li>Fabrication : 4 à 6 jours (usinage ou impression, montage, câblage, essais).</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Coût</h4>
+          <p>Prototype ≈ 380 à 560 €, dont les interrupteurs de sécurité et les pièces usinées en POM ; contrôleur de rotation en option (+ 30 à 60 €). Version d'atelier : ≈ 1,0 à 1,5 k€. À 1 s gagnée par rivet et 35 € de l'heure supposés, 1,2 k€ représentent environ 137 bacs de 900 rivets.</p>
+          <h4>Bilan de temps par rivet</h4>
+          <p>Piquage 0,9 à 1,5 s, versement 0,02 à 0,05 s, plus l'attente si la roue ne suit pas. Favorable : <b>≈ 1,0 à 1,4 s</b> ; médian : <b>1,5 à 1,8 s</b> ; défavorable : <b>2 s et plus</b>, jusqu'à 16 s en série rapide si seulement 5 % des alvéoles se remplissent. Pour des pièces de 4 rivets, la roue suit si le temps entre deux pièces dépasse 62 s (5 % de capture), 29 s (10 %) ou 12 s (20 %). La cadence réelle est inconnue.</p>
+          <div class="box ok"><h4>Points forts</h4><ul>
+            <li>Presque plus de recharge : 3 ou 4 doses par bac.</li>
+            <li>Standard de poste le plus simple : verser, piquer.</li>
+            <li>Conformité à la règle « pas de vibration » indiscutable.</li>
+            <li>Plafond de gain le plus élevé si la capture suit.</li></ul></div>
+        </div>
+      </div>
+      <div class="box ko"><h4>Risques et limites</h4><ul>
+        <li><b>Débit</b> : la part d'alvéoles remplies sous un vrai lit n'est pas connue (5 à 25 %) ; c'est le risque n° 1.</li>
+        <li>Blocages par un rivet entré corps en premier : fréquence inconnue.</li>
+        <li>Une machine par poste, avec analyse de risque de sécurité, câblage et entretien ; coût le plus élevé des concepts déployables.</li>
+        <li>Originalité limitée : les roues à poches existent déjà.</li>
+        <li>Le guide du nez dépend du diamètre du nez, inconnu (insert interchangeable prévu).</li></ul></div>
+      <div class="box acc"><h4>L'essai qui tranche</h4>
+        <p><b>Bloc « roue déroulée »</b> (45 min, à faire avant de fabriquer la roue) : 12 alvéoles en ligne dans un bloc de 40 mm, glissées 10 fois sous un lit de 300 rivets, puis 30 chutes dans un tronçon de file.</p>
+        <p><span class="go">GO</span> si au moins 20 % des alvéoles de 8,6 mm se remplissent, 0 rivet en double sur 60 passages, au plus 1 rivet coincé corps en premier pour 100 passages, et au moins 29 chutes réussies sur 30. <span class="stop">STOP</span> sous 10 % : ne pas construire.</p></div>
+      <p class="backtop"><a href="#solutions">↑ Retour aux cinq solutions</a></p>
+    </article>
+
+    <!-- DÉTAIL SABLIER -->
+    <article class="detail" id="detail-sablier">
+      <header>
+        <div><span class="tag">3 · Variante en deux temps</span><h2>Le Sablier bercé</h2></div>
+        <div class="btns" style="margin-top:0"><a class="btn primary" href="sablier.html">Ouvrir la page 3D interactive</a></div>
+      </header>
+      <div class="vid"><video controls preload="metadata" playsinline poster="vignettes/sablier.jpg" src="sablier.mp4">Votre navigateur ne lit pas la vidéo : <a href="sablier.mp4">ouvrir le film</a>.</video></div>
+      <p class="print-only small">Film : sablier.mp4 · Page 3D : sablier.html</p>
+
+      <h4>Le principe physique</h4>
+      <p>Un rivet couché qui glisse repose sur deux points : sa collerette et la pointe de sa tige. Quand la collerette passe au-dessus d'un bol plus large qu'elle (20 mm), elle perd son appui et tombe ; le corps, qui la précède de 13 à 16 mm, devrait tomber dans le bol au lieu de faire pont, et le cône à 90° le ramener dans un trou de 5 mm. Le rivet est alors assis tige en l'air, collerette 6 mm sous la surface : pour l'arracher, le vrac devrait le soulever d'environ 20 mm, ce qu'il ne devrait pas faire. Sur le papier, la bonne position est stable et la mauvaise ne l'est pas ; l'essai doit le confirmer. On sépare ainsi deux temps : remplir la galette en masse, puis piquer directement dedans.</p>
+
+      <h4>Pas à pas</h4>
+      <div class="figs">
+        <figure><img src="captures/sablier/01-pelle_5.jpg" alt="Pelle-doseuse qui verse des rivets dans la caisse transparente" loading="lazy"><figcaption><b>1. Le versement.</b> Une pelletée de rivets va dans la réserve de la caisse transparente ; un trait MAX limite le vrac à environ 200 rivets.</figcaption></figure>
+        <figure><img src="captures/sablier/02-cote_11.jpg" alt="Vue de face de la caisse basculée par le levier" loading="lazy"><figcaption><b>2. La bascule.</b> Un levier fait basculer la caisse lentement, de butée à butée (−30° puis +40°). Un amortisseur plafonne la vitesse et les butées sont amorties : un geste lent, pas une secousse.</figcaption></figure>
+        <figure><img src="captures/sablier/03-coupe_20_s.jpg" alt="Coupe de la galette : bols coniques de 20 mm vers 5 mm, rivets assis tige en l'air" loading="lazy"><figcaption><b>3. Le bol (coupe).</b> Cône à 90° de 20 mm vers 5 mm. Le rivet qui glisse doit tomber dans le bol et s'y asseoir tige en l'air ; le vrac est censé passer au-dessus sans l'arracher.</figcaption></figure>
+        <figure><img src="captures/sablier/04-echange_32.jpg" alt="Galette-tiroir sortie de la caisse et posée sur la tablette inclinée" loading="lazy"><figcaption><b>4. L'échange.</b> Après six allers-retours, la galette pleine sort comme un tiroir et se pose sur une tablette inclinée à 35°, à hauteur de coude ; la galette vide prend sa place.</figcaption></figure>
+        <figure class="wide"><img src="captures/sablier/05-piquage_39.jpg" alt="La riveteuse pique une tige dans la rangée avant de la galette" loading="lazy"><figcaption><b>5. Le piquage.</b> La riveteuse pique directement les tiges, rangée avant d'abord, pour garder toujours un côté dégagé. La main ne touche aucun rivet.</figcaption></figure>
+      </div>
+
+      <div class="cols">
+        <div>
+          <h4>Ce que fait l'opérateur</h4>
+          <p><b>Pour chaque rivet</b> (≈ 1,0 à 1,6 s, jamais mesuré) : nez vers la rangée avant, piquer la tige dans son axe, ressortir.</p>
+          <p><b>Quand la galette est vide</b> (toutes les 45 à 65 rivets), ≈ 33 s (25 à 45 s) : poser la riveteuse ; tirer la galette pleine, glisser la vide dans la caisse, poser la pleine sur la tablette ; une pelletée ; 6 allers-retours de levier sans forcer ; reprendre la riveteuse.</p>
+          <p><b>Une fois par poste</b> : retourner les galettes vides au-dessus du bac pour libérer un éventuel rivet resté à l'envers.</p>
+          <h4>Pièces et fabrication</h4>
+          <ul>
+            <li>Deux galettes en polyéthylène de 270 × 174 × 28 mm, 70 bols au pas de 24 mm (≈ 1,15 kg à vide), percées au gabarit (≈ 1 h 30 par galette).</li>
+            <li>Caisse en polycarbonate de 428 × 178 × 144 mm avec sa réserve ; berceau (arbre, roulements, amortisseur rotatif), butées en polyuréthane, levier.</li>
+            <li>Tablette en aluminium plié, inclinable de 25 à 40° ; pelle-doseuse imprimée.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Coût</h4>
+          <p>Maquette de présentation (même géométrie utile) ≈ 170 € ; version d'atelier ≈ 300 à 400 €. Une seule caisse pourrait servir plusieurs postes, chacun n'ayant qu'une tablette et deux galettes (≈ 90 €).</p>
+          <h4>Bilan de temps par rivet</h4>
+          <p>Recharge 0,4 à 1,7 s par rivet selon le remplissage (0,2 à 0,45 s si le bercement tombe dans un temps mort). Au nominal (70 % de bols pleins) : <b>1,7 à 2,3 s par rivet</b>, soit 0,7 à 2,1 s de gain (0,5 à 1,7 s avec la référence prudente). Fourchette retenue : de « aucun gain » à ≈ 2 s ; ≈ 1,0 à 1,5 s au nominal. Le levier manuel coûte 0,3 à 0,5 s par rivet s'il n'existe pas de temps mort : c'est le prix d'une conformité indiscutable à la règle.</p>
+          <div class="box ok"><h4>Points forts</h4><ul>
+            <li>Aucune énergie ; une pelletée au lieu de la fouille.</li>
+            <li>La galette est une unité simple à échanger, visible à travers la caisse.</li>
+            <li>Devrait se dégrader lentement au lieu de tomber en panne.</li>
+            <li>Main gauche libre, piquage à hauteur de coude.</li></ul></div>
+        </div>
+      </div>
+      <div class="box ko"><h4>Risques et limites</h4><ul>
+        <li><b>Remplissage</b> : à mi-remplissage, les tiges dressées peuvent porter les rivets couchés (« lit de clous ») et plafonner le remplissage vers 50 à 60 %.</li>
+        <li>Piquage dans une « forêt de tiges », plus lent qu'avec une fenêtre unique : jamais mesuré.</li>
+        <li>Le plus exposé à la règle « pas de vibration » si les fins de course tapent : l'essai avec et sans choc est obligatoire.</li>
+        <li>Galettes lourdes (1,15 à 1,4 kg) ; place nécessaire à gauche du bac ; rare rivet planté pointe en bas au fond d'un trou.</li></ul></div>
+      <div class="box acc"><h4>L'essai qui tranche</h4>
+        <p><b>Bloc à trois cellules</b> (1 h d'essai, ≈ 2 h de préparation, ≈ 30 €) : trois formes de cellules côte à côte, 3 séries de 20 bascules lentes sans choc, puis les mêmes avec choc, puis 30 piquages à 30° et 35°.</p>
+        <p><span class="go">GO</span> si les bols atteignent au moins 70 % de rivets bien assis en 12 bascules au plus, si le remplissage sans choc vaut au moins celui avec choc moins 10 points, et si le piquage prend 1,3 s au plus. <span class="stop">STOP</span> sous 40 % après 20 bascules, si le remplissage dépend du choc, ou au-delà d'un raté de piquage sur 20.</p></div>
+      <p class="backtop"><a href="#solutions">↑ Retour aux cinq solutions</a></p>
+    </article>
+
+    <!-- DÉTAIL LUGE -->
+    <article class="detail" id="detail-luge">
+      <header>
+        <div><span class="tag">4 · Piste sans énergie à valider</span><h2>La Luge à talon</h2></div>
+        <div class="btns" style="margin-top:0"><a class="btn primary" href="luge.html">Ouvrir la page 3D interactive</a></div>
+      </header>
+      <div class="vid"><video controls preload="metadata" playsinline poster="vignettes/luge.jpg" src="luge.mp4">Votre navigateur ne lit pas la vidéo : <a href="luge.mp4">ouvrir le film</a>.</video></div>
+      <p class="print-only small">Film : luge.mp4 · Page 3D : luge.html</p>
+
+      <h4>Le principe physique</h4>
+      <p>Un objet qui glisse se tourne de lui-même si son avant frotte moins que son arrière : c'est ainsi qu'une fléchette vole pointe devant. Ici, on veut que la collerette passe devant. La semelle de la piste est un pochoir de plastique (POM) de 0,25 mm d'épaisseur, découpé de fentes de 2,2 mm, collé sur du silicone. La pointe de la tige, fine, descend dans les fentes et touche le silicone, qui freine ; la collerette, large, reste sur le POM, qui glisse. La pointe traîne, la collerette devrait passer devant. Les rivets presque en travers devraient rouler au lieu de glisser, ce qui les pousserait dans le même sens. Ce mécanisme est calculé et simulé de façon simplifiée ; il n'a jamais été observé.</p>
+
+      <h4>Pas à pas</h4>
+      <div class="figs">
+        <figure><img src="captures/luge/01-piste_11.jpg" alt="Piste inclinée, rivets qui se tournent collerette devant en descendant" loading="lazy"><figcaption><b>1. La descente.</b> Une dose de 10 rivets, versée en tête de piste (360 × 120 mm, inclinée à 22°), s'étale ; posés dans tous les sens, les rivets doivent se tourner collerette devant en descendant (c'est l'effet à vérifier).</figcaption></figure>
+        <figure><img src="captures/luge/02-coupe_16_s.jpg" alt="Coupe agrandie de la semelle : la pointe touche le silicone, la collerette reste sur le POM" loading="lazy"><figcaption><b>2. Pourquoi (coupe agrandie 20 fois).</b> La pointe de tige descend de 0,6 mm dans une fente et touche le silicone : elle freine. La collerette ne descend que de 0,15 mm et reste sur le POM : elle glisse.</figcaption></figure>
+        <figure><img src="captures/luge/03-auto_22.jpg" alt="Virage fermé sous capot transparent en bas de la piste" loading="lazy"><figcaption><b>3. Le virage fermé.</b> En bas de la piste, un quart de tour sous capot transparent est conçu pour retourner le rivet corps en bas, quelle que soit sa vitesse.</figcaption></figure>
+        <figure><img src="captures/luge/04-station_28-5.jpg" alt="Station d'entrée avec détrompeur et tube de retour au bac" loading="lazy"><figcaption><b>4. Le détrompeur.</b> Un rivet arrivé pointe devant ne passe pas la station d'entrée et retourne au bac par un tube ; les autres rejoignent la file, tige en l'air.</figcaption></figure>
+        <figure class="wide"><img src="captures/luge/05-essai_42.jpg" alt="Planche d'essai : plaquette lisse témoin à côté de la semelle bi-matière" loading="lazy"><figcaption><b>5. L'essai de 5 minutes.</b> Plaquette lisse témoin contre semelle bi-matière, même silicone et même pente, rivets lâchés ensemble et filmés au ralenti. C'est lui qui dira si la Luge existe.</figcaption></figure>
+      </div>
+
+      <div class="cols">
+        <div>
+          <h4>Ce que fait l'opérateur</h4>
+          <p>Quatre temps : voir la file passer sous le repère ; prendre une pelle de 10 rivets dans le bac ; la vider dans la goulotte, <b>sans secouer ni tapoter la piste</b> ; piquer les rivets un à un dans la fenêtre, sans main gauche. Si un rivet reste arrêté sur la piste : ouvrir le capot d'un quart de tour, le pousser du doigt ganté, refermer.</p>
+          <h4>Pièces et fabrication</h4>
+          <ul>
+            <li>Semelle bi-matière : silicone de 2 mm et pochoir de POM de 0,25 mm découpé, interchangeable en 2 minutes (pièce d'usure).</li>
+            <li>Châssis, goulotte, joues et pelle imprimés (≈ 10 h d'impression).</li>
+            <li>Virage, tube d'entrée et capot transparent ; station et renvoi au bac.</li>
+            <li>Module de présentation (file en T, bec en S, fenêtre, fer à cheval) en POM fraisé.</li>
+            <li>Prototype : 2 jours.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Coût</h4>
+          <p>Prototype ≈ 105 € ; version d'atelier ≈ 390 €. L'essai décisif : ≈ 15 € de matériel.</p>
+          <h4>Bilan de temps par rivet</h4>
+          <p>Dose : 3,5 s pour 10 rivets, soit 0,39 s par rivet si 90 % sont bien orientés (0,55 à 0,65 s si l'effet n'existe pas et que la station renvoie les autres) ; débourrages 0,1 à 0,5 s ; piquage 0,9 à 1,4 s. Total : <b>1,4 à 2,3 s par rivet</b>, soit un gain de 0,7 à 2,4 s, ou de 0,2 à 1,1 s si la référence réelle n'est que de ≈ 2,5 s.</p>
+          <div class="box ok"><h4>Points forts</h4><ul>
+            <li>Aucune énergie, aucun aimant, rien qui pince.</li>
+            <li>Recharge simple : une pelle de 10, pas de retournement.</li>
+            <li>Grâce au renvoi au bac, le concept devrait se dégrader au lieu de s'arrêter si l'effet est faible.</li>
+            <li>L'essai qui le valide est le moins cher du dossier.</li></ul></div>
+        </div>
+      </div>
+      <div class="box ko"><h4>Risques et limites</h4><ul>
+        <li><b>L'effet lui-même</b> : le frottement de la pointe inox sur le silicone est connu entre 0,4 et plus de 1 ; il fixe la longueur de piste nécessaire.</li>
+        <li>Le roulement des rivets en travers n'a jamais été observé.</li>
+        <li>La station de renvoi est la pièce la moins sûre : un rivet posé sur sa pointe peut rester debout dans le tube.</li>
+        <li>Risque de deux rivets en même temps à la station ; encrassement du silicone par la poussière de zinc et l'huile ; place au poste non mesurée.</li></ul></div>
+      <div class="box acc"><h4>L'essai qui tranche</h4>
+        <p><b>Quatre plaquettes de 330 × 80 mm</b> côte à côte sur la même feuille de silicone : une lisse (témoin), l'ancienne version à rainures, la semelle nominale, une semelle à fentes plus étroites. Douze rivets par plaquette, posés à quatre angles de départ, lâchés ensemble, filmés au ralenti ; 5 minutes, sans aucun tapotement.</p>
+        <p><span class="go">GO</span> si la semelle met au moins 11 rivets sur 12 collerette devant à 250 mm, fait au moins 25 points de mieux que la plaque lisse, retourne 3 rivets sur 3 partis pointe devant en moins de 200 mm, et ne laisse aucun rivet calé. <span class="stop">STOP</span> si l'écart avec la plaque lisse est inférieur à 15 points ou si 2 rivets restent calés : le Sablier prend la place de variante. Ensuite, si GO : mêmes mesures avec des doses de 10 et des rivets huilés.</p></div>
+      <p class="backtop"><a href="#solutions">↑ Retour aux cinq solutions</a></p>
+    </article>
+
+    <!-- DÉTAIL BOUSSOLE -->
+    <article class="detail" id="detail-boussole">
+      <header>
+        <div><span class="tag grey">5 · Démonstrateur de principe</span><h2>La Boussole d'alu</h2></div>
+        <div class="btns" style="margin-top:0"><a class="btn primary" href="boussole.html">Ouvrir la page 3D interactive</a></div>
+      </header>
+      <div class="vid"><video controls preload="metadata" playsinline poster="vignettes/boussole.jpg" src="boussole.mp4">Votre navigateur ne lit pas la vidéo : <a href="boussole.mp4">ouvrir le film</a>.</video></div>
+      <p class="print-only small">Film : boussole.mp4 · Page 3D : boussole.html</p>
+
+      <h4>Le principe physique</h4>
+      <p>Un champ magnétique qui défile au-dessus d'un métal conducteur y fait naître des courants (dits de Foucault) qui l'entraînent dans le sens du défilement, sans contact. Le corps et la collerette du rivet sont en aluminium, très bon conducteur ; la tige en inox l'est environ quinze fois moins. Le champ devrait donc tirer presque uniquement le bout aluminium, et le rivet suivre comme une remorque tirée par l'avant : collerette devant, tige qui traîne. C'est une boussole dont l'aiguille serait la moitié aluminium. Le rotor d'aimants ne sert qu'à faire pivoter ; un plateau lent, séparé, étale le tas et transporte les rivets jusqu'au bord, à vitesse réduite. La force en jeu n'est connue qu'à un facteur 5 près.</p>
+
+      <h4>Pas à pas</h4>
+      <div class="figs">
+        <figure><img src="captures/boussole/01-dessus_6.jpg" alt="Vue de dessus : tas de rivets dans le puits central, soc en spirale" loading="lazy"><figcaption><b>1. Le tas.</b> On verse 20 rivets en tas dans le puits central, hors du champ. Le plateau lent (3 tours par minute) en tire le fond sous un linteau d'environ 10 mm, un rivet à la fois.</figcaption></figure>
+        <figure><img src="captures/boussole/02-principe_12_s.jpg" alt="Schéma en transparence : aimants alternés, courants induits dans le bout aluminium, force de traction" loading="lazy"><figcaption><b>2. Le principe (transparence).</b> Sous le plateau, un rotor rapide porte des aimants alternés. Le champ qui défile induit des courants dans le corps et la collerette en aluminium, presque pas dans la tige inox : seule la moitié aluminium devrait être tirée.</figcaption></figure>
+        <figure><img src="captures/boussole/03-anneau_18.jpg" alt="Vue de dessus : rivets orientés bout aluminium devant au-dessus de l'anneau d'aimants" loading="lazy"><figcaption><b>3. Le pivotement.</b> Vus de dessus, les rivets devraient pivoter bout aluminium devant, comme des aiguilles de boussole ; un soc fixe les arrête et les guide vers un couloir d'une place.</figcaption></figure>
+        <figure><img src="captures/boussole/04-falaise_28.jpg" alt="Bord du plateau : le rivet bascule corps en bas dans la station, file tige en l'air" loading="lazy"><figcaption><b>4. La falaise.</b> Au bord du plateau, franchi à 11 à 22 mm/s seulement, le rivet bascule corps en bas dans la station d'entrée ; la file le présente ensuite tige en l'air.</figcaption></figure>
+        <figure class="wide"><img src="captures/boussole/05-banc_40.jpg" alt="Banc d'essai : rotor actif à côté du même rotor abaissé de 30 mm servant de témoin" loading="lazy"><figcaption><b>5. La contre-épreuve.</b> Le même rotor abaissé de 30 mm garde les mêmes vibrations mais presque plus de champ : il ne doit rien orienter. Et si l'on inverse le moteur, l'orientation doit s'inverser, ce qu'une vibration ne peut pas faire.</figcaption></figure>
+      </div>
+
+      <div class="cols">
+        <div>
+          <h4>Ce que fait le présentateur</h4>
+          <p>Verser une dose de 20 rivets en tas, sans rien ranger ; regarder les rivets sortir un à un, pivoter, tomber corps en bas ; piquer une tige dans la fenêtre. Un rivet arrivé à l'envers arrête le plateau et lève un drapeau rouge : dans un démonstrateur, c'est une mesure, pas une panne.</p>
+          <h4>Pièces et fabrication</h4>
+          <ul>
+            <li>Rotor de 132 aimants néodyme sur 4 couronnes (100 à 600 tours par minute), escamotable de 30 mm pour le nettoyage et le témoin ; rotor témoin à masses factices.</li>
+            <li>Plateau lent en époxy-verre de 290 mm sur un bâti séparé du rotor ; parois fixes (puits, soc, couloir) suspendues au couvercle transparent.</li>
+            <li>Station, drapeau, module de présentation repris de l'Écluse ; deux moteurs 24 V, sécurité.</li>
+            <li>≈ 480 × 360 × 215 mm. Fabrication 1,5 à 2 semaines ; aimants posés un par un au gabarit, par une personne formée, hors de l'atelier de tôlerie.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Coût</h4>
+          <p>Démonstrateur ≈ 390 à 540 € (≈ 350 € en réutilisant le module de présentation de l'Écluse). Pas de version d'atelier chiffrée. Essai décisif ≈ 70 €, précédé d'un test à ≈ 5 €.</p>
+          <h4>Bilan de temps</h4>
+          <p>Aucun chiffre de débit ni de gain n'est présenté : le démonstrateur n'est pas un équipement de poste, et son débit d'extraction est inconnu. Seul sera montré le taux d'orientation mesuré contre ses témoins. Si la piste a une suite, ce serait en zone logistique, loin de la tôlerie, par exemple pour remplir des cassettes de Crêpière.</p>
+          <div class="box ok"><h4>Points forts</h4><ul>
+            <li>L'idée la plus originale du dossier : le rivet porte son propre détrompeur.</li>
+            <li>Montre une loi physique plutôt qu'un mécanisme.</li>
+            <li>La contre-épreuve d'inversion permettrait de répondre d'avance à l'objection de la vibration.</li></ul></div>
+        </div>
+      </div>
+      <div class="box ko"><h4>Risques et limites</h4><ul>
+        <li><b>L'effet</b> : la traction (0,8 à 3,9 mN par m/s) est du même ordre que le seuil de pivotement (1,4 à 2,1 mN).</li>
+        <li>Une tige inox écrouie peut devenir légèrement magnétique : contrôle à l'aimant à chaque lot.</li>
+        <li>Aimants puissants : copeaux, porteurs de dispositifs médicaux implantés, pincement au montage. Jamais au poste, jamais dans la salle de présentation ; mesure du champ et avis de la médecine du travail avant toute présence dans l'usine.</li>
+        <li>Rivets rapides plaqués à l'envers contre la paroi, extraction du tas sous le linteau, débit : non vérifiés.</li></ul></div>
+      <div class="box acc"><h4>L'essai qui tranche</h4>
+        <p><b>Étape A</b> (10 s, un aimant) : sur 20 rivets, l'aimant attire-t-il la pointe ? Un rivet sur une feuille de 2 mm suit-il l'aimant passé vivement dessous, par la tête ? <span class="stop">STOP</span> si une pointe est attirée sur 20, ou si aucun rivet ne suit par la tête.</p>
+        <p><b>Étape B</b> (1 h, ≈ 70 €) : une couronne de 36 aimants en perceuse à colonne sous une plaque fixe ; 30 rivets lâchés un par un à trois vitesses ; même essai avec le rotor abaissé de 30 mm, puis avec des masses factices ; puis sens inversé. <span class="go">GO</span> si au moins 95 % des rivets pivotent collerette en avant, avec au moins 20 points d'écart sur chacun des deux témoins, et si l'orientation s'inverse avec le moteur. <span class="stop">STOP</span> si l'écart avec un témoin est inférieur à 20 points : le démonstrateur n'est pas construit.</p></div>
+      <p class="backtop"><a href="#solutions">↑ Retour aux cinq solutions</a></p>
+    </article>
+
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Utiliser les pages 3D.</b> Elles s'ouvrent par double-clic, sans connexion. Glisser pour tourner, molette ou pincement pour zoomer ; barre d'espace : lecture ou pause ; touches 1 à 9 : points de vue ; C : coupe ou transparence ; F : plein écran.</p>
+    <p>Pages du dossier : <a href="crepiere.html">Crêpière</a> · <a href="ecluse.html">Écluse</a> · <a href="sablier.html">Sablier</a> · <a href="luge.html">Luge</a> · <a href="boussole.html">Boussole</a> · <a href="demo.html">Test zéro du piquage</a> · <a href="Rapport%20-%20Rivets%20orientes.pdf" download="Rapport - Rivets orientes.pdf">Rapport PDF</a>.</p>
+    <p>Rappel : rien n'a été fabriqué, mesuré ni testé. Chaque concept est accompagné de l'essai court qui peut l'arrêter avant toute dépense importante.</p>
+  </div>
+</footer>
+</body>
+</html>

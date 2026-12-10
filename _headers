@@ -31,3 +31,10 @@
 
 /rima-game-1/*
   X-Robots-Tag: noindex, nofollow
+
+# Dossier « rivets orientés » (projet perso) : jamais indexé.
+/rivets-louis
+  X-Robots-Tag: noindex, nofollow
+
+/rivets-louis/*
+  X-Robots-Tag: noindex, nofollow
