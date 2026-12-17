@@ -38,3 +38,7 @@
 
 /rivets-louis/*
   X-Robots-Tag: noindex, nofollow
+
+# Page cachée : jamais indexée.
+/avis-le-nil
+  X-Robots-Tag: noindex
